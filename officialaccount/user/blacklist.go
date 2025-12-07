@@ -40,7 +40,7 @@ func (user *User) GetBlackList(beginOpenid ...string) (userlist *OpenidList, err
 	// 调用接口
 	var resp []byte
 	url := fmt.Sprintf(getblacklistURL, accessToken)
-	if resp, err = util.PostJSON(url, &request); err != nil {
+	if resp, err = user.PostJSON(url, &request); err != nil {
 		return nil, err
 	}
 
@@ -108,7 +108,7 @@ func (user *User) batch(url, apiName string, openidList ...string) (err error) {
 	// 调用接口
 	var resp []byte
 	url = fmt.Sprintf(url, accessToken)
-	if resp, err = util.PostJSON(url, &request); err != nil {
+	if resp, err = user.PostJSON(url, &request); err != nil {
 		return
 	}
 

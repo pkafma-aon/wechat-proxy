@@ -65,7 +65,7 @@ func (tpl *Template) Send(msg *TemplateMessage) (msgID int64, err error) {
 		uri      = fmt.Sprintf("%s?access_token=%s", templateSendURL, accessToken)
 		response []byte
 	)
-	if response, err = util.PostJSON(uri, msg); err != nil {
+	if response, err = tpl.PostJSON(uri, msg); err != nil {
 		return
 	}
 	var result resTemplateSend
@@ -107,7 +107,7 @@ func (tpl *Template) List() (templateList []*TemplateItem, err error) {
 		uri      = fmt.Sprintf("%s?access_token=%s", templateListURL, accessToken)
 		response []byte
 	)
-	if response, err = util.HTTPGet(uri); err != nil {
+	if response, err = tpl.HTTPGet(uri); err != nil {
 		return
 	}
 	var res resTemplateList
@@ -136,7 +136,7 @@ func (tpl *Template) Add(shortID string, keyNameList []string) (templateID strin
 		uri      = fmt.Sprintf("%s?access_token=%s", templateAddURL, accessToken)
 		response []byte
 	)
-	if response, err = util.PostJSON(uri, msg); err != nil {
+	if response, err = tpl.PostJSON(uri, msg); err != nil {
 		return
 	}
 	var result resTemplateAdd
@@ -158,7 +158,7 @@ func (tpl *Template) Delete(templateID string) (err error) {
 		uri      = fmt.Sprintf("%s?access_token=%s", templateDelURL, accessToken)
 		response []byte
 	)
-	if response, err = util.PostJSON(uri, msg); err != nil {
+	if response, err = tpl.PostJSON(uri, msg); err != nil {
 		return
 	}
 	return util.DecodeWithCommonError(response, "DeleteTemplate")

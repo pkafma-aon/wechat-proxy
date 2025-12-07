@@ -54,7 +54,7 @@ func (draft *Draft) AddDraft(articles []*Article) (mediaID string, err error) {
 	req.Articles = articles
 
 	uri := fmt.Sprintf("%s?access_token=%s", addURL, accessToken)
-	response, err := util.PostJSON(uri, req)
+	response, err := draft.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -80,7 +80,7 @@ func (draft *Draft) GetDraft(mediaID string) (articles []*Article, err error) {
 	req.MediaID = mediaID
 
 	uri := fmt.Sprintf("%s?access_token=%s", getURL, accessToken)
-	response, err := util.PostJSON(uri, req)
+	response, err := draft.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -107,7 +107,7 @@ func (draft *Draft) DeleteDraft(mediaID string) (err error) {
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", deleteURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = draft.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -135,7 +135,7 @@ func (draft *Draft) UpdateDraft(article *Article, mediaID string, index uint) (e
 
 	uri := fmt.Sprintf("%s?access_token=%s", updateURL, accessToken)
 	var response []byte
-	response, err = util.PostJSON(uri, req)
+	response, err = draft.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -153,7 +153,7 @@ func (draft *Draft) CountDraft() (total uint, err error) {
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", countURL, accessToken)
-	response, err = util.HTTPGet(uri)
+	response, err = draft.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -204,7 +204,7 @@ func (draft *Draft) PaginateDraft(offset, count int64, noReturnContent bool) (li
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", paginateURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = draft.PostJSON(uri, req)
 	if err != nil {
 		return
 	}

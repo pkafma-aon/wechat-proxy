@@ -2,29 +2,30 @@ package officialaccount
 
 import (
 	stdcontext "context"
+	"fmt"
 	"net/http"
-
-	"github.com/silenceper/wechat/v2/internal/openapi"
-	"github.com/silenceper/wechat/v2/officialaccount/draft"
-	"github.com/silenceper/wechat/v2/officialaccount/freepublish"
-	"github.com/silenceper/wechat/v2/officialaccount/ocr"
-
-	"github.com/silenceper/wechat/v2/officialaccount/datacube"
+	"net/url"
 
 	"github.com/silenceper/wechat/v2/credential"
+	"github.com/silenceper/wechat/v2/internal/openapi"
 	"github.com/silenceper/wechat/v2/officialaccount/basic"
 	"github.com/silenceper/wechat/v2/officialaccount/broadcast"
 	"github.com/silenceper/wechat/v2/officialaccount/config"
 	"github.com/silenceper/wechat/v2/officialaccount/context"
 	"github.com/silenceper/wechat/v2/officialaccount/customerservice"
+	"github.com/silenceper/wechat/v2/officialaccount/datacube"
 	"github.com/silenceper/wechat/v2/officialaccount/device"
+	"github.com/silenceper/wechat/v2/officialaccount/draft"
+	"github.com/silenceper/wechat/v2/officialaccount/freepublish"
 	"github.com/silenceper/wechat/v2/officialaccount/js"
 	"github.com/silenceper/wechat/v2/officialaccount/material"
 	"github.com/silenceper/wechat/v2/officialaccount/menu"
 	"github.com/silenceper/wechat/v2/officialaccount/message"
 	"github.com/silenceper/wechat/v2/officialaccount/oauth"
+	"github.com/silenceper/wechat/v2/officialaccount/ocr"
 	"github.com/silenceper/wechat/v2/officialaccount/server"
 	"github.com/silenceper/wechat/v2/officialaccount/user"
+	"github.com/silenceper/wechat/v2/util"
 )
 
 // OfficialAccount 微信公众号相关API
@@ -60,7 +61,39 @@ func NewOfficialAccount(cfg *config.Config) *OfficialAccount {
 		Config:            cfg,
 		AccessTokenHandle: defaultAkHandle,
 	}
+	if cfg.Proxy != nil {
+		ctx.HTTPClient = newProxyClient(cfg.Proxy)
+	}
 	return &OfficialAccount{ctx: ctx}
+}
+
+func newProxyClient(proxy *config.Proxy) *http.Client {
+	proxyURLStr := buildProxyURL(proxy)
+	proxyURL, _ := url.Parse(proxyURLStr)
+
+	var trans *http.Transport
+	if util.DefaultHTTPClient.Transport != nil {
+		if t, ok := util.DefaultHTTPClient.Transport.(*http.Transport); ok {
+			trans = t.Clone()
+		}
+	}
+	if trans == nil {
+		trans = http.DefaultTransport.(*http.Transport).Clone()
+	}
+
+	trans.Proxy = http.ProxyURL(proxyURL)
+
+	return &http.Client{Transport: trans}
+}
+
+func buildProxyURL(proxy *config.Proxy) string {
+	if proxy.UserName != "" && proxy.Password != "" {
+		return fmt.Sprintf("http://%s:%s@%s:%d", proxy.UserName, proxy.Password, proxy.Host, proxy.Port)
+	}
+	if proxy.UserName != "" {
+		return fmt.Sprintf("http://%s@%s:%d", proxy.UserName, proxy.Host, proxy.Port)
+	}
+	return fmt.Sprintf("http://%s:%d", proxy.Host, proxy.Port)
 }
 
 // SetAccessTokenHandle 自定义access_token获取方式

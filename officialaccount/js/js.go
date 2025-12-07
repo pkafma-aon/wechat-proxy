@@ -48,7 +48,7 @@ func (js *Js) GetConfigContext(ctx context2.Context, uri string) (config *Config
 	var accessToken string
 	// 类型断言，如果断言成功，调用安全的 GetAccessTokenContext 方法
 	if ctxHandle, ok := js.Context.AccessTokenHandle.(credential.AccessTokenContextHandle); ok {
-		accessToken, err = ctxHandle.GetAccessTokenContext(ctx)
+		accessToken, err = ctxHandle.GetAccessTokenContext(js.Context.WithContext(ctx))
 	} else {
 		// 如果没有实现 AccessTokenContextHandle 接口，调用旧的 GetAccessToken 方法
 		accessToken, err = js.Context.GetAccessToken()
@@ -60,7 +60,7 @@ func (js *Js) GetConfigContext(ctx context2.Context, uri string) (config *Config
 	var ticketStr string
 	// 类型断言 jsTicket
 	if ticketCtxHandle, ok := js.JsTicketHandle.(credential.JsTicketContextHandle); ok {
-		ticketStr, err = ticketCtxHandle.GetTicketContext(ctx, accessToken)
+		ticketStr, err = ticketCtxHandle.GetTicketContext(js.Context.WithContext(ctx), accessToken)
 	} else {
 		// 如果没有实现 JsTicketContextHandle 接口，调用旧的 GetTicket 方法
 		ticketStr, err = js.GetTicket(accessToken)

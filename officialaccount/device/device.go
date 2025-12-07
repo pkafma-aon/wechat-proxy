@@ -46,7 +46,7 @@ func (d *Device) State(device string) (res ResDeviceState, err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s&device_id=%s", uriState, accessToken, device)
 	var response []byte
-	if response, err = util.HTTPGet(uri); err != nil {
+	if response, err = d.HTTPGet(uri); err != nil {
 		return
 	}
 	if err = json.Unmarshal(response, &res); err != nil {

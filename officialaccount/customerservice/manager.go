@@ -66,7 +66,7 @@ func (csm *Manager) List() (customerServiceList []*KeFuInfo, err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", customerServiceListURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = csm.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -97,7 +97,7 @@ func (csm *Manager) OnlineList() (customerServiceOnlineList []*KeFuOnlineInfo, e
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", customerServiceOnlineListURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = csm.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -125,7 +125,7 @@ func (csm *Manager) Add(kfAccount, nickName string) (err error) {
 		NickName:  nickName,
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, data)
+	response, err = csm.PostJSON(uri, data)
 	if err != nil {
 		return
 	}
@@ -149,7 +149,7 @@ func (csm *Manager) Update(kfAccount, nickName string) (err error) {
 		NickName:  nickName,
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, data)
+	response, err = csm.PostJSON(uri, data)
 	if err != nil {
 		return
 	}
@@ -171,7 +171,7 @@ func (csm *Manager) Delete(kfAccount string) (err error) {
 		KfAccount: kfAccount,
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, data)
+	response, err = csm.PostJSON(uri, data)
 	if err != nil {
 		return
 	}
@@ -195,7 +195,7 @@ func (csm *Manager) InviteBind(kfAccount, inviteWX string) (err error) {
 		InviteWX:  inviteWX,
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, data)
+	response, err = csm.PostJSON(uri, data)
 	if err != nil {
 		return
 	}
@@ -212,7 +212,7 @@ func (csm *Manager) UploadHeadImg(kfAccount, fileName string) (err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s&kf_account=%s", customerServiceUploadHeadImg, accessToken, kfAccount)
 	var response []byte
-	response, err = util.PostFile("media", fileName, uri)
+	response, err = util.PostFileContext(csm.ToContext(), "media", fileName, uri)
 	if err != nil {
 		return
 	}
@@ -236,7 +236,7 @@ func (csm *Manager) SendTypingStatus(openid string, cmd TypingStatus) (err error
 		Command: string(cmd),
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, data)
+	response, err = csm.PostJSON(uri, data)
 	if err != nil {
 		return
 	}

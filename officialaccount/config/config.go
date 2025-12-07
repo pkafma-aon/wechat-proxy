@@ -11,5 +11,13 @@ type Config struct {
 	Token          string `json:"token"`            // token
 	EncodingAESKey string `json:"encoding_aes_key"` // EncodingAESKey
 	Cache          cache.Cache
-	UseStableAK    bool // use the stable access_token
+	UseStableAK    bool   // use the stable access_token
+	Proxy          *Proxy `json:"proxy"`
+}
+
+type Proxy struct {
+	Host     string `json:"host"`
+	Port     int64  `json:"port"`
+	UserName string `json:"username"`
+	Password string `json:"password"`
 }

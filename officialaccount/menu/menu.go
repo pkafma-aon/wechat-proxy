@@ -130,7 +130,7 @@ func (menu *Menu) SetMenu(buttons []*Button) error {
 		Button: buttons,
 	}
 
-	response, err := util.PostJSON(uri, reqMenu)
+	response, err := menu.PostJSON(uri, reqMenu)
 	if err != nil {
 		return err
 	}
@@ -147,7 +147,7 @@ func (menu *Menu) SetMenuByJSON(jsonInfo string) error {
 
 	uri := fmt.Sprintf("%s?access_token=%s", menuCreateURL, accessToken)
 
-	response, err := util.HTTPPost(uri, jsonInfo)
+	response, err := menu.HTTPPost(uri, jsonInfo)
 	if err != nil {
 		return err
 	}
@@ -164,7 +164,7 @@ func (menu *Menu) GetMenu() (resMenu ResMenu, err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", menuGetURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = menu.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -186,7 +186,7 @@ func (menu *Menu) DeleteMenu() error {
 		return err
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", menuDeleteURL, accessToken)
-	response, err := util.HTTPGet(uri)
+	response, err := menu.HTTPGet(uri)
 	if err != nil {
 		return err
 	}
@@ -207,7 +207,7 @@ func (menu *Menu) AddConditional(buttons []*Button, matchRule *MatchRule) error 
 		MatchRule: matchRule,
 	}
 
-	response, err := util.PostJSON(uri, reqMenu)
+	response, err := menu.PostJSON(uri, reqMenu)
 	if err != nil {
 		return err
 	}
@@ -223,7 +223,7 @@ func (menu *Menu) AddConditionalByJSON(jsonInfo string) error {
 	}
 
 	uri := fmt.Sprintf("%s?access_token=%s", menuAddConditionalURL, accessToken)
-	response, err := util.HTTPPost(uri, jsonInfo)
+	response, err := menu.HTTPPost(uri, jsonInfo)
 	if err != nil {
 		return err
 	}
@@ -243,7 +243,7 @@ func (menu *Menu) DeleteConditional(menuID int64) error {
 		MenuID: menuID,
 	}
 
-	response, err := util.PostJSON(uri, reqDeleteConditional)
+	response, err := menu.PostJSON(uri, reqDeleteConditional)
 	if err != nil {
 		return err
 	}
@@ -261,7 +261,7 @@ func (menu *Menu) MenuTryMatch(userID string) (buttons []Button, err error) {
 	uri := fmt.Sprintf("%s?access_token=%s", menuTryMatchURL, accessToken)
 	reqMenuTryMatch := &reqMenuTryMatch{userID}
 	var response []byte
-	response, err = util.PostJSON(uri, reqMenuTryMatch)
+	response, err = menu.PostJSON(uri, reqMenuTryMatch)
 	if err != nil {
 		return
 	}
@@ -287,7 +287,7 @@ func (menu *Menu) GetCurrentSelfMenuInfo() (resSelfMenuInfo ResSelfMenuInfo, err
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", menuSelfMenuInfoURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = menu.HTTPGet(uri)
 	if err != nil {
 		return
 	}

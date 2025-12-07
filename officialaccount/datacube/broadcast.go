@@ -151,7 +151,7 @@ func (cube *DataCube) GetArticleSummary(s string, e string) (resArticleSummary R
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -173,7 +173,7 @@ func (cube *DataCube) GetArticleTotal(s string, e string) (resArticleTotal ResAr
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -195,7 +195,7 @@ func (cube *DataCube) GetUserRead(s string, e string) (resUserRead ResUserRead, 
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -217,7 +217,7 @@ func (cube *DataCube) GetUserReadHour(s string, e string) (resUserReadHour ResUs
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -239,7 +239,7 @@ func (cube *DataCube) GetUserShare(s string, e string) (resUserShare ResUserShar
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -261,7 +261,7 @@ func (cube *DataCube) GetUserShareHour(s string, e string) (resUserShareHour Res
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}

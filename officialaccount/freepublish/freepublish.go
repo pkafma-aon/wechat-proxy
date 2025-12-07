@@ -63,7 +63,7 @@ func (freePublish *FreePublish) Publish(mediaID string) (publishID int64, err er
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", publishURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = freePublish.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -112,7 +112,7 @@ func (freePublish *FreePublish) SelectStatus(publishID int64) (list PublishStatu
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", selectStateURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = freePublish.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -139,7 +139,7 @@ func (freePublish *FreePublish) Delete(articleID string, index uint) (err error)
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", deleteURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = freePublish.PostJSON(uri, req)
 	if err != nil {
 		return err
 	}
@@ -176,7 +176,7 @@ func (freePublish *FreePublish) First(articleID string) (list []Article, err err
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", firstArticleURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = freePublish.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -228,7 +228,7 @@ func (freePublish *FreePublish) Paginate(offset, count int64, noReturnContent bo
 
 	var response []byte
 	uri := fmt.Sprintf("%s?access_token=%s", paginateURL, accessToken)
-	response, err = util.PostJSON(uri, req)
+	response, err = freePublish.PostJSON(uri, req)
 	if err != nil {
 		return
 	}

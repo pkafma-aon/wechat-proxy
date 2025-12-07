@@ -99,7 +99,7 @@ func (d *Device) DeviceAuthorize(devices []ReqDevice, opType int, product string
 		ProductID:  product,
 	}
 	var response []byte
-	response, err = util.PostJSON(uri, req)
+	response, err = d.PostJSON(uri, req)
 	if err != nil {
 		return nil, err
 	}

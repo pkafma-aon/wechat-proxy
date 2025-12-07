@@ -40,7 +40,7 @@ func (basic *Basic) Long2ShortURL(longURL string) (shortURL string, err error) {
 		return
 	}
 	uri = fmt.Sprintf(long2shortURL, ac)
-	responseBytes, err = util.PostJSON(uri, req)
+	responseBytes, err = basic.PostJSON(uri, req)
 	if err != nil {
 		return
 	}

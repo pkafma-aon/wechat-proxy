@@ -56,7 +56,7 @@ func (user *User) ListChangeOpenIDs(fromAppID string, openIDs ...string) (list *
 	}
 	req.FromAppID = fromAppID
 	req.OpenidList = append(req.OpenidList, openIDs...)
-	resp, err = util.PostJSON(uri, req)
+	resp, err = user.PostJSON(uri, req)
 	if err != nil {
 		return
 	}

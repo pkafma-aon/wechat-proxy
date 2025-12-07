@@ -46,7 +46,7 @@ func (cube *DataCube) GetUserSummary(s string, e string) (resUserSummary ResUser
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -68,7 +68,7 @@ func (cube *DataCube) GetUserAccumulate(s string, e string) (resUserAccumulate R
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}

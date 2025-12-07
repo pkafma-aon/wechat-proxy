@@ -42,7 +42,7 @@ func (basic *Basic) GetCallbackIP() ([]string, error) {
 		return nil, err
 	}
 	url := fmt.Sprintf("%s?access_token=%s", getCallbackIPURL, ak)
-	data, err := util.HTTPGet(url)
+	data, err := basic.HTTPGet(url)
 	if err != nil {
 		return nil, err
 	}
@@ -58,7 +58,7 @@ func (basic *Basic) GetAPIDomainIP() ([]string, error) {
 		return nil, err
 	}
 	url := fmt.Sprintf("%s?access_token=%s", getAPIDomainIPURL, ak)
-	data, err := util.HTTPGet(url)
+	data, err := basic.HTTPGet(url)
 	if err != nil {
 		return nil, err
 	}
@@ -74,7 +74,7 @@ func (basic *Basic) ClearQuota() error {
 		return err
 	}
 	url := fmt.Sprintf("%s?access_token=%s", clearQuotaURL, ak)
-	data, err := util.PostJSON(url, map[string]string{
+	data, err := basic.PostJSON(url, map[string]string{
 		"appid": basic.AppID,
 	})
 	if err != nil {

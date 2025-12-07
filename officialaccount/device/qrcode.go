@@ -29,7 +29,7 @@ func (d *Device) CreateQRCode(devices []string) (res ResCreateQRCode, err error)
 		"device_id_list": devices,
 	}
 	var response []byte
-	if response, err = util.PostJSON(uri, req); err != nil {
+	if response, err = d.PostJSON(uri, req); err != nil {
 		return
 	}
 	if err = json.Unmarshal(response, &res); err != nil {
@@ -62,7 +62,7 @@ func (d *Device) VerifyQRCode(ticket string) (res ResVerifyQRCode, err error) {
 	}
 
 	var response []byte
-	if response, err = util.PostJSON(uri, req); err != nil {
+	if response, err = d.PostJSON(uri, req); err != nil {
 		return
 	}
 	if err = json.Unmarshal(response, &res); err != nil {

@@ -54,7 +54,7 @@ func (tpl *Subscribe) Send(msg *SubscribeMessage) (err error) {
 		return
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", subscribeSendURL, accessToken)
-	response, err := util.PostJSON(uri, msg)
+	response, err := tpl.PostJSON(uri, msg)
 	if err != nil {
 		return
 	}
@@ -84,7 +84,7 @@ func (tpl *Subscribe) List() (templateList []*PrivateSubscribeItem, err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", subscribeTemplateListURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = tpl.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -113,7 +113,7 @@ func (tpl *Subscribe) Add(ShortID string, kidList []int, sceneDesc string) (temp
 	}{TemplateIDShort: ShortID, SceneDesc: sceneDesc, KidList: kidList}
 	uri := fmt.Sprintf("%s?access_token=%s", subscribeTemplateAddURL, accessToken)
 	var response []byte
-	response, err = util.PostJSON(uri, msg)
+	response, err = tpl.PostJSON(uri, msg)
 	if err != nil {
 		return
 	}
@@ -134,7 +134,7 @@ func (tpl *Subscribe) Delete(templateID string) (err error) {
 	}{TemplateID: templateID}
 	uri := fmt.Sprintf("%s?access_token=%s", subscribeTemplateDelURL, accessToken)
 	var response []byte
-	response, err = util.PostJSON(uri, msg)
+	response, err = tpl.PostJSON(uri, msg)
 	if err != nil {
 		return
 	}
@@ -161,7 +161,7 @@ func (tpl *Subscribe) GetCategory() (categoryList []*PublicTemplateCategory, err
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", subscribeTemplateGetCategoryURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = tpl.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -192,7 +192,7 @@ func (tpl *Subscribe) GetPubTplKeyWordsByID(titleID string) (keyWordsList []*Pub
 	}
 	uri := fmt.Sprintf("%s?access_token=%s&tid=%s", subscribeTemplateGetPubTplKeyWorksURL, accessToken, titleID)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = tpl.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -224,7 +224,7 @@ func (tpl *Subscribe) GetPublicTemplateTitleList(ids string, start int, limit in
 	}
 	uri := fmt.Sprintf("%s?access_token=%s&ids=%s&start=%d&limit=%d", subscribeTemplateGetPubTplTitles, accessToken, ids, start, limit)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = tpl.HTTPGet(uri)
 	if err != nil {
 		return
 	}

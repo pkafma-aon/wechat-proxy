@@ -78,7 +78,7 @@ func (user *User) GetUserInfo(openID string) (userInfo *Info, err error) {
 
 	uri := fmt.Sprintf(userInfoURL, accessToken, openID)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = user.HTTPGet(uri)
 	if err != nil {
 		return
 	}
@@ -123,7 +123,7 @@ func (user *User) BatchGetUserInfo(params BatchGetUserInfoParams) (*InfoList, er
 	}
 
 	uri := fmt.Sprintf("%s?access_token=%s", userInfoBatchURL, ak)
-	res, err := util.PostJSON(uri, params)
+	res, err := user.PostJSON(uri, params)
 	if err != nil {
 		return nil, err
 	}
@@ -146,7 +146,7 @@ func (user *User) UpdateRemark(openID, remark string) (err error) {
 
 	uri := fmt.Sprintf(updateRemarkURL, accessToken)
 	var response []byte
-	response, err = util.PostJSON(uri, map[string]string{"openid": openID, "remark": remark})
+	response, err = user.PostJSON(uri, map[string]string{"openid": openID, "remark": remark})
 	if err != nil {
 		return
 	}
@@ -169,7 +169,7 @@ func (user *User) ListUserOpenIDs(nextOpenid ...string) (*OpenidList, error) {
 	}
 	uri.RawQuery = q.Encode()
 
-	response, err := util.HTTPGet(uri.String())
+	response, err := user.HTTPGet(uri.String())
 	if err != nil {
 		return nil, err
 	}

@@ -49,7 +49,7 @@ func (user *User) CreateTag(tagName string) (tagInfo *TagInfo, err error) {
 		} `json:"tag"`
 	}
 	request.Tag.Name = tagName
-	response, err = util.PostJSON(uri, &request)
+	response, err = user.PostJSON(uri, &request)
 	if err != nil {
 		return
 	}
@@ -81,7 +81,7 @@ func (user *User) DeleteTag(tagID int32) (err error) {
 		} `json:"tag"`
 	}
 	request.Tag.ID = tagID
-	resp, err := util.PostJSON(url, &request)
+	resp, err := user.PostJSON(url, &request)
 	if err != nil {
 		return
 	}
@@ -103,7 +103,7 @@ func (user *User) UpdateTag(tagID int32, tagName string) (err error) {
 	}
 	request.Tag.ID = tagID
 	request.Tag.Name = tagName
-	resp, err := util.PostJSON(url, &request)
+	resp, err := user.PostJSON(url, &request)
 	if err != nil {
 		return
 	}
@@ -117,7 +117,7 @@ func (user *User) GetTag() (tags []*TagInfo, err error) {
 		return nil, err
 	}
 	url := fmt.Sprintf(tagGetURL, accessToken)
-	response, err := util.HTTPGet(url)
+	response, err := user.HTTPGet(url)
 	if err != nil {
 		return
 	}
@@ -145,7 +145,7 @@ func (user *User) OpenIDListByTag(tagID int32, nextOpenID ...string) (userList *
 	if len(nextOpenID) > 0 {
 		request.OpenID = nextOpenID[0]
 	}
-	response, err := util.PostJSON(url, &request)
+	response, err := user.PostJSON(url, &request)
 	if err != nil {
 		return nil, err
 	}
@@ -171,7 +171,7 @@ func (user *User) BatchTag(openIDList []string, tagID int32) (err error) {
 		TagID:      tagID,
 	}
 	url := fmt.Sprintf(tagBatchtaggingURL, accessToken)
-	resp, err := util.PostJSON(url, &request)
+	resp, err := user.PostJSON(url, &request)
 	if err != nil {
 		return
 	}
@@ -195,7 +195,7 @@ func (user *User) BatchUntag(openIDList []string, tagID int32) (err error) {
 		OpenIDList: openIDList,
 		TagID:      tagID,
 	}
-	resp, err := util.PostJSON(url, &request)
+	resp, err := user.PostJSON(url, &request)
 	if err != nil {
 		return
 	}
@@ -215,7 +215,7 @@ func (user *User) UserTidList(openID string) (tagIDList []int32, err error) {
 	}{
 		OpenID: openID,
 	}
-	resp, err := util.PostJSON(url, &request)
+	resp, err := user.PostJSON(url, &request)
 	if err != nil {
 		return
 	}

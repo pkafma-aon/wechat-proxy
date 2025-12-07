@@ -30,6 +30,21 @@ func SetURIModifier(fn URIModifier) {
 	uriModifier = fn
 }
 
+type clientKeyWrapper struct{}
+
+var ClientKey = clientKeyWrapper{}
+
+func WithHTTPClient(ctx context.Context, client *http.Client) context.Context {
+	return context.WithValue(ctx, ClientKey, client)
+}
+
+func ClientFromContext(ctx context.Context) *http.Client {
+	if c, ok := ctx.Value(ClientKey).(*http.Client); ok {
+		return c
+	}
+	return DefaultHTTPClient
+}
+
 // HTTPGet get 请求
 func HTTPGet(uri string) ([]byte, error) {
 	return HTTPGetContext(context.Background(), uri)
@@ -44,7 +59,8 @@ func HTTPGetContext(ctx context.Context, uri string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	response, err := DefaultHTTPClient.Do(request)
+	client := ClientFromContext(ctx)
+	response, err := client.Do(request)
 	if err != nil {
 		return nil, err
 	}
@@ -76,7 +92,8 @@ func HTTPPostContext(ctx context.Context, uri string, data []byte, header map[st
 		request.Header.Set(key, value)
 	}
 
-	response, err := DefaultHTTPClient.Do(request)
+	client := ClientFromContext(ctx)
+	response, err := client.Do(request)
 	if err != nil {
 		return nil, err
 	}
@@ -105,7 +122,8 @@ func PostJSONContext(ctx context.Context, uri string, obj interface{}) ([]byte, 
 		return nil, err
 	}
 	req.Header.Set("Content-Type", "application/json;charset=utf-8")
-	response, err := DefaultHTTPClient.Do(req)
+	client := ClientFromContext(ctx)
+	response, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
@@ -148,6 +166,11 @@ func PostJSONWithRespContentType(uri string, obj interface{}) ([]byte, string, e
 
 // PostFileByStream 上传文件
 func PostFileByStream(fieldName, fileName, uri string, byteData []byte) ([]byte, error) {
+	return PostFileByStreamContext(context.Background(), fieldName, fileName, uri, byteData)
+}
+
+// PostFileByStreamContext 上传文件
+func PostFileByStreamContext(ctx context.Context, fieldName, fileName, uri string, byteData []byte) ([]byte, error) {
 	fields := []MultipartFormField{
 		{
 			IsFile:    false,
@@ -156,11 +179,16 @@ func PostFileByStream(fieldName, fileName, uri string, byteData []byte) ([]byte,
 			Value:     byteData,
 		},
 	}
-	return PostMultipartForm(fields, uri)
+	return PostMultipartFormContext(ctx, fields, uri)
 }
 
 // PostFile 上传文件
 func PostFile(fieldName, filePath, uri string) ([]byte, error) {
+	return PostFileContext(context.Background(), fieldName, filePath, uri)
+}
+
+// PostFileContext 上传文件
+func PostFileContext(ctx context.Context, fieldName, filePath, uri string) ([]byte, error) {
 	fields := []MultipartFormField{
 		{
 			IsFile:    true,
@@ -169,11 +197,16 @@ func PostFile(fieldName, filePath, uri string) ([]byte, error) {
 			Filename:  filePath,
 		},
 	}
-	return PostMultipartForm(fields, uri)
+	return PostMultipartFormContext(ctx, fields, uri)
 }
 
 // PostFileFromReader 上传文件，从 io.Reader 中读取
 func PostFileFromReader(filedName, filePath, fileName, uri string, reader io.Reader) ([]byte, error) {
+	return PostFileFromReaderContext(context.Background(), filedName, filePath, fileName, uri, reader)
+}
+
+// PostFileFromReaderContext 上传文件，从 io.Reader 中读取
+func PostFileFromReaderContext(ctx context.Context, filedName, filePath, fileName, uri string, reader io.Reader) ([]byte, error) {
 	fields := []MultipartFormField{
 		{
 			IsFile:     true,
@@ -183,7 +216,7 @@ func PostFileFromReader(filedName, filePath, fileName, uri string, reader io.Rea
 			FileReader: reader,
 		},
 	}
-	return PostMultipartForm(fields, uri)
+	return PostMultipartFormContext(ctx, fields, uri)
 }
 
 // MultipartFormField 保存文件或其他字段信息
@@ -198,6 +231,11 @@ type MultipartFormField struct {
 
 // PostMultipartForm 上传文件或其他多个字段
 func PostMultipartForm(fields []MultipartFormField, uri string) (respBody []byte, err error) {
+	return PostMultipartFormContext(context.Background(), fields, uri)
+}
+
+// PostMultipartFormContext 上传文件或其他多个字段
+func PostMultipartFormContext(ctx context.Context, fields []MultipartFormField, uri string) (respBody []byte, err error) {
 	if uriModifier != nil {
 		uri = uriModifier(uri)
 	}
@@ -244,7 +282,14 @@ func PostMultipartForm(fields []MultipartFormField, uri string) (respBody []byte
 	contentType := bodyWriter.FormDataContentType()
 	bodyWriter.Close()
 
-	resp, e := DefaultHTTPClient.Post(uri, contentType, bodyBuf)
+	request, err := http.NewRequestWithContext(ctx, "POST", uri, bodyBuf)
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Content-Type", contentType)
+
+	client := ClientFromContext(ctx)
+	resp, e := client.Do(request)
 	if e != nil {
 		err = e
 		return

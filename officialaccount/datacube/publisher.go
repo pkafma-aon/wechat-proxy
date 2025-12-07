@@ -182,7 +182,7 @@ func (cube *DataCube) fetchData(params ParamsPublisher) (response []byte, err er
 
 	uri := fmt.Sprintf("%s?%s", publisherURL, v.Encode())
 
-	response, err = util.HTTPGet(uri)
+	response, err = cube.HTTPGet(uri)
 	return
 }
 

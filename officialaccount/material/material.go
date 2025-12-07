@@ -74,7 +74,7 @@ func (material *Material) GetNews(id string) ([]*Article, error) {
 		MediaID string `json:"media_id"`
 	}
 	req.MediaID = id
-	responseBytes, err := util.PostJSON(uri, req)
+	responseBytes, err := material.PostJSON(uri, req)
 	if err != nil {
 		return nil, err
 	}
@@ -113,7 +113,7 @@ func (material *Material) AddNews(articles []*Article) (mediaID string, err erro
 	}
 
 	uri := fmt.Sprintf("%s?access_token=%s", addNewsURL, accessToken)
-	responseBytes, err := util.PostJSON(uri, req)
+	responseBytes, err := material.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -148,7 +148,7 @@ func (material *Material) UpdateNews(article *Article, mediaID string, index int
 
 	uri := fmt.Sprintf("%s?access_token=%s", updateNewsURL, accessToken)
 	var response []byte
-	response, err = util.PostJSON(uri, req)
+	response, err = material.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -179,7 +179,7 @@ func (material *Material) AddMaterialFromReader(mediaType MediaType, filePath st
 	// 获取文件名
 	filename := path.Base(filePath)
 	var response []byte
-	response, err = util.PostFileFromReader("media", filePath, filename, uri, reader)
+	response, err = util.PostFileFromReaderContext(material.ToContext(), "media", filePath, filename, uri, reader)
 	if err != nil {
 		return
 	}
@@ -250,7 +250,7 @@ func (material *Material) AddVideoFromReader(filePath, title, introduction strin
 	}
 
 	var response []byte
-	response, err = util.PostMultipartForm(fields, uri)
+	response, err = util.PostMultipartFormContext(material.ToContext(), fields, uri)
 	if err != nil {
 		return
 	}
@@ -292,7 +292,7 @@ func (material *Material) DeleteMaterial(mediaID string) error {
 	}
 
 	uri := fmt.Sprintf("%s?access_token=%s", delMaterialURL, accessToken)
-	response, err := util.PostJSON(uri, reqDeleteMaterial{mediaID})
+	response, err := material.PostJSON(uri, reqDeleteMaterial{mediaID})
 	if err != nil {
 		return err
 	}
@@ -349,7 +349,7 @@ func (material *Material) BatchGetMaterial(permanentMaterialType PermanentMateri
 	}
 
 	var response []byte
-	response, err = util.PostJSON(uri, req)
+	response, err = material.PostJSON(uri, req)
 	if err != nil {
 		return
 	}
@@ -376,7 +376,7 @@ func (material *Material) GetMaterialCount() (res ResMaterialCount, err error) {
 	}
 	uri := fmt.Sprintf("%s?access_token=%s", getMaterialCountURL, accessToken)
 	var response []byte
-	response, err = util.HTTPGet(uri)
+	response, err = material.HTTPGet(uri)
 	if err != nil {
 		return
 	}

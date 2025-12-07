@@ -50,7 +50,7 @@ func (basic *Basic) GetQRTicket(tq *Request) (t *Ticket, err error) {
 	}
 
 	uri := fmt.Sprintf(qrCreateURL, accessToken)
-	response, err := util.PostJSON(uri, tq)
+	response, err := basic.PostJSON(uri, tq)
 	if err != nil {
 		err = fmt.Errorf("get qr ticket failed, %s", err)
 		return

@@ -117,7 +117,7 @@ func (broadcast *Broadcast) SendText(user *User, content string) (*Result, error
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -144,7 +144,7 @@ func (broadcast *Broadcast) SendNews(user *User, mediaID string, ignoreReprint b
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -168,7 +168,7 @@ func (broadcast *Broadcast) SendVoice(user *User, mediaID string) (*Result, erro
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -196,7 +196,7 @@ func (broadcast *Broadcast) SendImage(user *User, images *Image) (*Result, error
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -222,7 +222,7 @@ func (broadcast *Broadcast) SendVideo(user *User, mediaID string, title, descrip
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -246,7 +246,7 @@ func (broadcast *Broadcast) SendWxCard(user *User, cardID string) (*Result, erro
 	}
 	req, sendURL := broadcast.chooseTagOrOpenID(user, req)
 	url := fmt.Sprintf("%s?access_token=%s", sendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -266,7 +266,7 @@ func (broadcast *Broadcast) Delete(msgID int64, articleIDx int64) error {
 		"article_idx": articleIDx,
 	}
 	url := fmt.Sprintf("%s?access_token=%s", deleteSendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return err
 	}
@@ -289,7 +289,7 @@ func (broadcast *Broadcast) GetMassStatus(msgID string) (*Result, error) {
 		"msg_id": msgID,
 	}
 	url := fmt.Sprintf("%s?access_token=%s", massStatusSendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -306,7 +306,7 @@ func (broadcast *Broadcast) GetSpeed() (*SpeedResult, error) {
 	}
 	req := map[string]interface{}{}
 	url := fmt.Sprintf("%s?access_token=%s", getSpeedSendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}
@@ -325,7 +325,7 @@ func (broadcast *Broadcast) SetSpeed(speed int) (*SpeedResult, error) {
 		"speed": speed,
 	}
 	url := fmt.Sprintf("%s?access_token=%s", setSpeedSendURL, ak)
-	data, err := util.PostJSON(url, req)
+	data, err := broadcast.PostJSON(url, req)
 	if err != nil {
 		return nil, err
 	}

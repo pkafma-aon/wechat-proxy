@@ -48,7 +48,7 @@ func (material *Material) MediaUpload(mediaType MediaType, filename string) (med
 
 	uri := fmt.Sprintf("%s?access_token=%s&type=%s", mediaUploadURL, accessToken, mediaType)
 	var response []byte
-	response, err = util.PostFile("media", filename, uri)
+	response, err = util.PostFileContext(material.ToContext(), "media", filename, uri)
 	if err != nil {
 		return
 	}
@@ -80,7 +80,7 @@ func (material *Material) MediaUploadFromReader(mediaType MediaType, filename st
 	}
 
 	var response []byte
-	response, err = util.PostFileByStream("media", filename, uri, byteData)
+	response, err = util.PostFileByStreamContext(material.ToContext(), "media", filename, uri, byteData)
 	if err != nil {
 		return
 	}
@@ -124,7 +124,7 @@ func (material *Material) ImageUpload(filename string) (url string, err error) {
 
 	uri := fmt.Sprintf("%s?access_token=%s", mediaUploadImageURL, accessToken)
 	var response []byte
-	response, err = util.PostFile("media", filename, uri)
+	response, err = util.PostFileContext(material.ToContext(), "media", filename, uri)
 	if err != nil {
 		return
 	}

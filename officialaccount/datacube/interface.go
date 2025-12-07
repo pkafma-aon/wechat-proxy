@@ -51,7 +51,7 @@ func (cube *DataCube) GetInterfaceSummary(s string, e string) (resInterfaceSumma
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
@@ -73,7 +73,7 @@ func (cube *DataCube) GetInterfaceSummaryHour(s string, e string) (resInterfaceS
 		EndDate:   e,
 	}
 
-	response, err := util.PostJSON(uri, reqDate)
+	response, err := cube.PostJSON(uri, reqDate)
 	if err != nil {
 		return
 	}
